@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoQs Digital - Customer Billing &amp; Branch Orders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="14" fill="#47128C" />
+          <circle cx="17" cy="21" r="5" fill="#FFFFFF" />
+          <path d="M24 47V29C24 21.8 29.8 16 37 16C44.2 16 50 21.8 50 29V47L42 41.5V29C42 26.2 39.8 24 37 24C34.2 24 32 26.2 32 29V41.5L24 47Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <div>
+        <h1>NoQs Digital</h1>
+        <p class="subtitle">Multi-Branch Customer Ordering &amp; Billing Console</p>
+      </div>
+    </div>
+    <div id="api-status" class="status-badge">Checking API...</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>1. Select Merchant &amp; Branch</h2>
+      <div class="form-row">
+        <label for="merchant-select">Merchant</label>
+        <select id="merchant-select"></select>
+      </div>
+      <div class="form-row">
+        <label for="branch-select">Branch</label>
+        <select id="branch-select"></select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Menu Variations &amp; Place Order</h2>
+      <div id="menu-list" class="menu-grid"></div>
+      <div class="order-footer">
+        <span id="cart-summary">0 items selected</span>
+        <button id="place-order-btn" type="button" disabled>Place Customer Order</button>
+      </div>
+      <p id="order-feedback" class="feedback"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>3. Branch Orders</h2>
+        <select id="status-filter">
+          <option value="">All Statuses</option>
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="COMPLETED">COMPLETED</option>
+          <option value="CANCELLED">CANCELLED</option>
+        </select>
+      </div>
+      <div id="orders-list" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Active Branch Billing Summary (INNER JOIN)</h2>
+      <div id="billing-summary" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

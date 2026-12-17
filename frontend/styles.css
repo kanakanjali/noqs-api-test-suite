@@ -1,0 +1,253 @@
+:root {
+  --primary-dark: #47128C;
+  --primary-light: #F1E6FF;
+  --purple-2: #A48CC7;
+  --purple-3: #BCAAD6;
+  --purple-4: #DAD0E8;
+  --gold-1: #FFD700;
+  --gold-2: #B9861F;
+  --white: #FFFFFF;
+  --black: #000000;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--primary-light) 0%, var(--white) 45%, var(--primary-light) 100%);
+  color: var(--black);
+  line-height: 1.5;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+.topbar {
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--purple-4);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(71, 18, 140, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar h1 {
+  color: var(--primary-dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--purple-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--purple-3);
+}
+
+.status-badge.ok {
+  background: var(--primary-dark);
+  border-color: var(--gold-1);
+  color: var(--white);
+}
+
+.status-badge.err {
+  background: #fef2f2;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--purple-4);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(71, 18, 140, 0.06);
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.9rem;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  border-radius: 0.6rem;
+  border: 1px solid var(--purple-3);
+  padding: 0.5rem 0.75rem;
+  background: var(--white);
+  color: var(--black);
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 1px;
+}
+
+button {
+  background: var(--primary-dark);
+  color: var(--white);
+  font-weight: 700;
+  border: 1px solid var(--primary-dark);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #360d6b;
+}
+
+button:disabled {
+  background: var(--purple-3);
+  border-color: var(--purple-3);
+  color: var(--white);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.menu-item {
+  background: var(--primary-light);
+  border: 1px solid var(--purple-4);
+  border-radius: 0.75rem;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menu-item strong {
+  color: var(--primary-dark);
+}
+
+.menu-item .meta {
+  font-size: 0.8rem;
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+.menu-item .qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.menu-item input[type="number"] {
+  width: 72px;
+  background: var(--white);
+}
+
+.order-footer {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--purple-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+#cart-summary {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.feedback {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--purple-4);
+}
+
+th {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
