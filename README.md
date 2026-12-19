@@ -1,4 +1,4 @@
-# NoQs Digital - Task 7 Full-Stack Ecosystem
+# NoQs Digital - Full-Stack Ecosystem
 
 Connects the front-end customer billing interface, Express REST API, and MySQL database (using the Task 6 `merchants`, `branches`, `menu_items`, `menu_variations`, `orders`, and `order_items` schema).
 
