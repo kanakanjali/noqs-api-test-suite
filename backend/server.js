@@ -3,6 +3,8 @@ const cors = require('cors');
 require('dotenv').config();
 
 const { testConnection } = require('./config/db');
+const { connectRedis, isRedisConnected, MENU_CACHE_TTL_SECONDS } = require('./config/redis');
+const { profilerMiddleware, getPerformanceMetrics } = require('./middleware/profiler');
 const merchantRoutes = require('./routes/merchants');
 const menuRoutes = require('./routes/menu');
 const orderRoutes = require('./routes/orders');
@@ -24,13 +26,14 @@ const corsOptions = {
     err.statusCode = 403;
     return callback(err);
   },
-  methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 };
 
 app.use(cors(corsOptions));
 app.use(express.json());
+app.use(profilerMiddleware);
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -45,6 +48,14 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.get('/api/metrics', (req, res) => {
+  res.json({
+    redis: isRedisConnected() ? 'connected' : 'disconnected',
+    ttlSeconds: MENU_CACHE_TTL_SECONDS,
+    metrics: getPerformanceMetrics()
+  });
+});
+
 app.use('/api/merchants', merchantRoutes);
 app.use('/api/menu', menuRoutes);
 app.use('/api/orders', orderRoutes);
@@ -57,6 +68,9 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
+  connectRedis().then((connected) => {
+    console.log(`Redis cache: ${connected ? 'connected' : 'unavailable (falling back to DB)'}`);
+  });
   app.listen(PORT, () => {
     console.log(`NoQs Digital API listening on http://localhost:${PORT}`);
     console.log(`CORS allowed origins: ${allowedOrigins.join(', ')}`);
